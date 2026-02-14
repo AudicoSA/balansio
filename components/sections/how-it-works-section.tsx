@@ -1,16 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useRef } from 'react'
+import { motion, useInView } from 'framer-motion'
 import Image from 'next/image'
 
 export default function HowItWorksSection() {
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) return null
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true, amount: 0.2 })
 
   const steps = [
     {
@@ -34,19 +30,24 @@ export default function HowItWorksSection() {
   ]
 
   return (
-    <section id="how-it-works" className="py-20 bg-gray-50">
+    <section id="how-it-works" ref={ref} className="py-20 bg-gray-50">
       <div className="container">
-        <div className="text-center mb-16 animate-fadeInUp">
-          <p className="text-sm font-semibold text-[#0066FF] uppercase tracking-wide mb-3">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <p className="text-sm font-semibold text-teal-600 uppercase tracking-wide mb-3">
             HOW IT WORKS
           </p>
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl lg:text-4xl font-bold text-navy-900 mb-4">
             Simple Process, Powerful Results
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Get started in minutes and experience the future of bookkeeping
           </p>
-        </div>
+        </motion.div>
 
         <div className="space-y-16">
           {steps.map((step, index) => (
@@ -56,29 +57,34 @@ export default function HowItWorksSection() {
                 index % 2 === 1 ? 'lg:grid-flow-dense' : ''
               }`}
             >
-              <div
-                className={`animate-fadeInUp ${index % 2 === 1 ? 'lg:col-start-2' : ''}`}
-                style={{ animationDelay: `${index * 0.1}s` }}
+              <motion.div
+                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+                className={index % 2 === 1 ? 'lg:col-start-2' : ''}
               >
-                <div className="text-6xl font-bold text-[#0066FF]/30 mb-4">
+                <div className="text-6xl font-bold bg-gradient-accent bg-clip-text text-transparent mb-4">
                   {step.number}
                 </div>
-                <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
+                <h3 className="text-2xl lg:text-3xl font-bold text-navy-900 mb-4">
                   {step.title}
                 </h3>
                 <p className="text-lg text-gray-600 leading-relaxed mb-6">
                   {step.description}
                 </p>
-                <div className="flex items-center gap-2 text-[#0066FF] font-semibold">
+                <div className="flex items-center gap-2 text-teal-600 font-semibold">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                   <span>Learn more</span>
                 </div>
-              </div>
+              </motion.div>
 
-              <div
-                className={`animate-fadeInUp animate-delay-200 ${index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`}
+              <motion.div
+                initial={{ opacity: 0, x: index % 2 === 0 ? 50 : -50 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.6, delay: index * 0.2 + 0.2 }}
+                className={index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}
               >
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl bg-gray-100">
                   <Image
@@ -89,13 +95,17 @@ export default function HowItWorksSection() {
                     unoptimized
                   />
                 </div>
-              </div>
+              </motion.div>
             </div>
           ))}
         </div>
 
-        {/* Trust Badge */}
-        <div className="mt-16 text-center animate-fadeInUp">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.8 }}
+          className="mt-16 text-center"
+        >
           <div className="inline-flex items-center gap-3 bg-white rounded-xl px-6 py-4 shadow-md">
             <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
               <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -103,11 +113,11 @@ export default function HowItWorksSection() {
               </svg>
             </div>
             <div className="text-left">
-              <div className="font-semibold text-gray-900">Verified by CA(SA)</div>
+              <div className="font-semibold text-navy-900">Verified by CA(SA)</div>
               <div className="text-sm text-gray-600">All reports reviewed by chartered accountants</div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

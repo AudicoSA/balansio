@@ -1,16 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useRef } from 'react'
+import { motion, useInView } from 'framer-motion'
 import { MessageSquare, Calculator, FileCheck, BarChart3, Shield, Clock } from 'lucide-react'
 
 export default function FeaturesSection() {
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) return null
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true, amount: 0.2 })
 
   const features = [
     {
@@ -46,37 +42,44 @@ export default function FeaturesSection() {
   ]
 
   return (
-    <section className="py-20 bg-white">
+    <section ref={ref} className="py-20 bg-white">
       <div className="container">
-        <div className="text-center mb-16 animate-fadeInUp">
-          <p className="text-sm font-semibold text-[#0066FF] uppercase tracking-wide mb-3">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <p className="text-sm font-semibold text-teal-600 uppercase tracking-wide mb-3">
             OUR SERVICES
           </p>
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl lg:text-4xl font-bold text-navy-900 mb-4">
             Everything you need for effortless bookkeeping
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Powerful features designed specifically for small business owners in South Africa
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, index) => (
-            <div
+            <motion.div
               key={index}
-              className="service-card animate-fadeInUp"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="service-card"
             >
               <div className="icon-circle">
                 <feature.icon className="w-10 h-10 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
+              <h3 className="text-xl font-bold text-navy-900 mb-3">
                 {feature.title}
               </h3>
               <p className="text-gray-600 leading-relaxed">
                 {feature.description}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
