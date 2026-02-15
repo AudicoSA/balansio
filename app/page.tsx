@@ -1,7 +1,9 @@
 import Navbar from '@/components/ui/navbar'
 import HeroSection from '@/components/sections/hero-section'
 import FeaturesSection from '@/components/sections/features-section'
+import StatsBannerSection from '@/components/sections/stats-banner-section'
 import HowItWorksSection from '@/components/sections/how-it-works-section'
+import TrustSection from '@/components/sections/trust-section'
 import TestimonialsSection from '@/components/sections/testimonials-section'
 import PricingSection from '@/components/sections/pricing-section'
 import ContactSection from '@/components/sections/contact-section'
@@ -21,7 +23,9 @@ export default function HomePage() {
       <Navbar />
       <HeroSection />
       <FeaturesSection />
+      <StatsBannerSection />
       <HowItWorksSection />
+      <TrustSection />
       <TestimonialsSection />
       <PricingSection />
       <ContactSection />
