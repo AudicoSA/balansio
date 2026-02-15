@@ -1,9 +1,8 @@
-
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
-import { Mail, Clock, CheckCircle, Phone, MapPin, MessageSquare } from 'lucide-react'
+import { Mail, Clock, CheckCircle, MessageSquare } from 'lucide-react'
 
 interface FormData {
   name: string
@@ -57,13 +56,28 @@ export default function ContactSection() {
     setIsSubmitting(true)
 
     try {
-      // Simulate form submission - in a real app, you'd send to your backend
-      await new Promise(resolve => setTimeout(resolve, 1500))
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to submit form')
+      }
+
+      await fetch('/api/leads/notify', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      })
       
-      // For demo purposes, we'll just show success
       setSubmitStatus('success')
       
-      // Reset form
       setFormData({
         name: '',
         email: '',
@@ -73,16 +87,16 @@ export default function ContactSection() {
         message: ''
       })
 
-      // Reset status after 3 seconds
       setTimeout(() => {
         setSubmitStatus('idle')
-      }, 3000)
+      }, 5000)
 
     } catch (error) {
+      console.error('Form submission error:', error)
       setSubmitStatus('error')
       setTimeout(() => {
         setSubmitStatus('idle')
-      }, 3000)
+      }, 5000)
     } finally {
       setIsSubmitting(false)
     }
@@ -99,7 +113,6 @@ export default function ContactSection() {
     <section id="contact" className="py-20 bg-white">
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-16">
-          {/* Left Column - Contact Info & Image */}
           <div>
             <div 
               ref={titleRef}
@@ -116,7 +129,6 @@ export default function ContactSection() {
                 your AI-powered accounting system within 24 hours.
               </p>
 
-              {/* Contact Details */}
               <div className="space-y-4 mb-8">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
@@ -150,7 +162,6 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Image */}
             <div ref={imageRef} className="relative">
               <div className={`relative aspect-[4/3] w-full transition-all duration-700 ${
                 imageVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -168,7 +179,6 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Right Column - Contact Form */}
           <div className="relative">
             <div className="card p-8">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">Start Your Free Trial</h3>
@@ -284,7 +294,6 @@ export default function ContactSection() {
                   {isSubmitting ? 'Setting Up Your Account...' : 'Start My 14-Day Free Trial'}
                 </button>
 
-                {/* Status Messages */}
                 {submitStatus === 'success' && (
                   <div className="flex items-center gap-2 text-green-700 bg-green-50 p-4 rounded-lg">
                     <CheckCircle className="w-5 h-5" />
