@@ -13,6 +13,10 @@ const config: Config = {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic':
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+        'gradient-primary': 'linear-gradient(135deg, #0A1628 0%, #2A3F5F 100%)',
+        'gradient-accent': 'linear-gradient(135deg, #0D9488 0%, #14B8A6 100%)',
+        'gradient-highlight': 'linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%)',
+        'gradient-hero': 'linear-gradient(135deg, #0A1628 0%, #1A2B47 50%, #0F766E 100%)',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -20,6 +24,22 @@ const config: Config = {
         sm: 'calc(var(--radius) - 4px)',
       },
       colors: {
+        navy: {
+          900: '#0A1628',
+          800: '#1A2B47',
+          700: '#2A3F5F',
+          600: '#3B5278',
+        },
+        teal: {
+          500: '#14B8A6',
+          600: '#0D9488',
+          700: '#0F766E',
+        },
+        gold: {
+          400: '#FBBF24',
+          500: '#F59E0B',
+          600: '#D97706',
+        },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
@@ -78,10 +98,26 @@ const config: Config = {
             height: '0',
           },
         },
+        'float': {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        'slideInRight': {
+          from: {
+            opacity: '0',
+            transform: 'translateX(30px)',
+          },
+          to: {
+            opacity: '1',
+            transform: 'translateX(0)',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'float': 'float 3s ease-in-out infinite',
+        'slideInRight': 'slideInRight 0.6s ease-out',
       },
     },
   },

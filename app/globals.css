@@ -5,16 +5,34 @@
 @tailwind utilities;
 
 :root {
-  --blue: #0066FF;
-  --blue-dark: #0052CC;
-  --blue-light: #E6F0FF;
-  --lavender: #F5F3FF;
+  /* New gradient-based brand system */
+  --navy-900: #0A1628;
+  --navy-800: #1A2B47;
+  --navy-700: #2A3F5F;
+  --navy-600: #3B5278;
+  
+  --teal-500: #14B8A6;
+  --teal-600: #0D9488;
+  --teal-700: #0F766E;
+  
+  --gold-400: #FBBF24;
+  --gold-500: #F59E0B;
+  --gold-600: #D97706;
+  
+  /* Gradient definitions */
+  --gradient-primary: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--teal-600) 0%, var(--teal-500) 100%);
+  --gradient-highlight: linear-gradient(135deg, var(--gold-500) 0%, var(--gold-400) 100%);
+  --gradient-hero: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 50%, var(--teal-700) 100%);
+  
+  /* Gray scale */
   --gray-50: #F9FAFB;
   --gray-100: #F3F4F6;
   --gray-200: #E5E7EB;
   --gray-600: #4B5563;
   --gray-700: #374151;
   --gray-900: #111827;
+  
   --success: #10B981;
 }
 
@@ -35,15 +53,14 @@ body {
   background: white;
 }
 
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
-}
-
-/* Smooth animations */
-* {
-  transition: all 0.2s ease-in-out;
 }
 
 /* Hide scrollbar but keep functionality */
@@ -58,11 +75,15 @@ html::-webkit-scrollbar {
 
 /* Custom button styles */
 .btn-primary {
-  @apply bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+  @apply bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
 }
 
 .btn-secondary {
-  @apply bg-white hover:bg-gray-50 text-blue-600 font-semibold py-3 px-6 rounded-lg border-2 border-blue-600 transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+  @apply bg-white hover:bg-gray-50 text-navy-900 font-semibold py-3 px-6 rounded-lg border-2 border-navy-900 transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+}
+
+.btn-whatsapp {
+  @apply bg-[#25D366] hover:bg-[#20BA5A] text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
 }
 
 /* Custom card styles */
@@ -102,6 +123,28 @@ html::-webkit-scrollbar {
   }
 }
 
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .animate-fadeInUp {
   animation: fadeInUp 0.6s ease-out;
 }
@@ -112,6 +155,10 @@ html::-webkit-scrollbar {
 
 .animate-pulse-custom {
   animation: pulse 4s ease-in-out infinite;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.6s ease-out;
 }
 
 /* Delay animations */
@@ -127,9 +174,29 @@ html::-webkit-scrollbar {
   animation-delay: 0.3s;
 }
 
+.animate-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animate-delay-500 {
+  animation-delay: 0.5s;
+}
+
 /* Gradient backgrounds */
-.gradient-blue {
-  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+.gradient-primary {
+  background: var(--gradient-primary);
+}
+
+.gradient-accent {
+  background: var(--gradient-accent);
+}
+
+.gradient-highlight {
+  background: var(--gradient-highlight);
+}
+
+.gradient-hero {
+  background: var(--gradient-hero);
 }
 
 .gradient-gray {
@@ -163,7 +230,7 @@ button:focus,
 input:focus,
 textarea:focus,
 select:focus {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--teal-500);
   outline-offset: 2px;
 }
 
@@ -191,16 +258,18 @@ select:focus {
 
 /* Service card styles */
 .service-card {
-  background: var(--lavender);
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.05) 0%, rgba(10, 22, 40, 0.05) 100%);
   border-radius: 1rem;
   padding: 2.5rem 2rem;
   transition: all 0.3s ease;
   text-align: center;
+  border: 1px solid rgba(20, 184, 166, 0.1);
 }
 
 .service-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 15px 35px rgba(0, 102, 255, 0.15);
+  box-shadow: 0 15px 35px rgba(20, 184, 166, 0.2);
+  border-color: rgba(20, 184, 166, 0.3);
 }
 
 /* Icon circle */
@@ -208,7 +277,7 @@ select:focus {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: var(--blue);
+  background: var(--gradient-accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -220,4 +289,8 @@ select:focus {
   width: 40px;
   height: 40px;
   color: white;
+}
+
+.service-card:hover .icon-circle {
+  transform: scale(1.1) rotate(5deg);
 }
